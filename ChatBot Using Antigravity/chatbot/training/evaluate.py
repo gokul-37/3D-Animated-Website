@@ -53,7 +53,8 @@ def format_confusion_matrix(cm: np.ndarray, labels: list[str]) -> str:
     """Render an aligned ASCII confusion matrix table with compact column codes."""
     codes = [SHORT_LABELS.get(lbl, lbl[:3]) for lbl in labels]
     col_w = 5
-    header = f"{'actual \\ pred':<20} " + " ".join(f"{c:>{col_w}}" for c in codes)
+       axis_label = "actual \\ pred"
+    header = f"{axis_label:<20} " + " ".join(f"{c:>{col_w}}" for c in codes)
     sep = "-" * len(header)
     lines = [header, sep]
     for idx, lbl in enumerate(labels):
